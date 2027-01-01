@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp orders for Hardin's two-defect recurrences on five-, six- and seven-row strips with horizontal and antidiagonal bonds},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={OEIS A229698, A229699 and A229700; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp orders for Hardin's two-defect recurrences on five-, six- and seven-row strips with horizontal and antidiagonal bonds}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite transfer identity gives a written proof of Hardin's empirical
+recurrence in OEIS A229698 (revision 8, 28 April 2021, Formula) for every
+width $n\ge28$. This recurrence for three-colourings of five-row strips
+with two defects is already proved in Lean.
+We show that its order 21 is minimal and its starting width 28 is sharp.
+For rows six and seven of A229694 (A229699 and A229700), the minimal
+orders are 29 and 86, with sharp starting widths 40 and 95.
+The vectors of continuation counts satisfy recurrences of least orders
+31 and 91 starting at widths 42 and 100, respectively.
+We identify the factors that cancel on passing to the totals.
+\end{abstract}
+
+\section{The three recurrences}
+Hardin counts ``defective 3-colorings of a 5 X n 0..2 array connected
+horizontally and antidiagonally with exactly two mistakes, and colors
+introduced in row-major 0..2 order'' \cite[revision 8, Name]{five}.
+Hardin's formula reads ``Empirical: $a(n) = 48*a(n-1) - 960*a(n-2)
+\ldots - 512*a(n-21)$ for $n > 27$.'' Does this identity hold
+throughout that range? Theorem~\ref{five} gives all the coefficients
+in factored form and shows that both the order and the range are sharp.
+
+This is row five of Hardin's table \cite{family}. Ma and Zhang treated
+rows one through four and the first four columns \cite[Corollaries 4 and 5]{small},
+then columns through seven \cite[Corollaries 3 and 4]{cols}.
+For the last two listed rows, the recurrence for the total fails for
+some boundary patterns. We prove a longer vector recurrence and show
+which factors cancel in the total.
+
+In an $h\times n$ array, $n\ge1$, join $(i,j)$ to $(i,j+1)$ and
+$(i+1,j)$ to $(i,j+1)$ whenever both endpoints exist. A defect is a
+bond with equal colours. Let $a_h(n)$ count arrays with exactly two
+defects over $\{0,1,2\}$, with colours named in order of first appearance
+when scanning rows from top to bottom and each row from left to right.
+Colours may be unused. Put $A_h(x)=\sum_{n\ge1}a_h(n)x^n$.
+
+Write $[x^i]$ for coefficient extraction. For a polynomial $D=\sum_{i=0}^r d_i x^i$ with $d_0=1$ and $d_r\ne0$,
+the associated recurrence is
+\begin{equation}\label{lag}
+ a_h(n)=-\sum_{i=1}^r d_i a_h(n-i).
+\end{equation}
+Its starting width is the least $N>r$ for which it holds for all
+$n\ge N$. We consider homogeneous recurrences with constant rational
+coefficients, allowing any finite initial segment.
+
+\begin{theorem}\label{five}
+Let $a_5(n)$ count row-major normalized three-colourings of a
+$5\times n$ strip with exactly two equal-colour bonds among its
+horizontal and antidiagonal bonds. The reduced denominator of
+$A_5(x)=\sum_{n\ge1}a_5(n)x^n$ is
+\[
+ D_5=\big((1-x^2)(1-16x+65x^2-92x^3+48x^4-8x^5)\big)^3 .
+\]
+The recurrence with lag coefficients $-[x^i]D_5$ for $1\le i\le21$
+is Hardin's formula \cite{five}. Its least order is 21 and its sharp
+starting width is 28. At width 27 the residual $[x^{27}]D_5 A_5$ is $166883328$.
+\end{theorem}
+
+\section{From boundary patterns to totals}
+We use Ma and Zhang's column-pattern transfer and orbit normalization
+for arbitrary height \cite[\S2, equations (1)--(3) and Lemma~2, p.~2,
+and proof of Corollary~5, p.~4]{small}. We count defects remaining
+in place of defects already used.
+
+Fix $h\in\{5,6,7\}$. A column is a word in $\{0,1,2\}^h$.
+Its pattern $\pi(w)$ renames colours in order of first occurrence down
+the column, starting at zero. Write $\mathcal P$ for the patterns.
+Every nonconstant word uses at least two colours and hence has six
+distinct relabellings. The constant pattern has three. Thus
+$|\mathcal P|=1+(3^h-3)/6$.
+
+Index the states by $(d,p)$, where $0\le d\le2$ is the number of
+defects still required and $p\in\mathcal P$. Put
+\[
+ b(p,w)=\sum_{i=1}^h[p_i=w_i]+\sum_{i=1}^{h-1}[p_{i+1}=w_i],
+ \qquad T_{(d,p),(e,q)}=\#\{w:\pi(w)=q,\ b(p,w)=d-e\}.
+\]
+Brackets denote indicators. Define a row $I$, a column $F$ and
+continuation vectors $V_n$ by
+\[
+ I_{d,p}=[d=2]\#\{w:\pi(w)=p\},\qquad F_{d,p}=[d=0],
+ \qquad V_n=T^{n-1}F\quad(n\ge1).
+\]
+A permutation carrying $p$ to the actual last column bijects its
+extensions with those of that column, preserving cost and new pattern.
+The first column contributes no bonds. Each further column adds exactly
+$b$ defects, so a negative remaining budget can never recover.
+Induction gives $IV_n$ labelled arrays. A constant array has
+$(2h-1)(n-1)$ defects, never two for these heights. Each admissible
+orbit therefore has size six and one row-major representative. Hence
+\begin{equation}\label{total}
+ 6a_h(n)=IV_n .
+\end{equation}
+
+\begin{lemma}\label{prop}
+Let $V_n=T^{n-1}F$ for a rational square matrix $T$ and column $F$,
+and let $A_h=\sum_{n\ge1}(IV_n/6)x^n$ for a row $I$.
+For rational polynomials $D,E$ with $D(0)=E(0)=1$, put $Q=DE$,
+$s=\deg E$ and $M=N+s>\deg Q$ for an integer $N$.
+Write $Q=\sum_i q_i x^i$. Suppose
+\[
+ \sum_i q_i V_{M-i}=0,\qquad [x^n]DA_h=0\quad(N\le n<M).
+\]
+Then $P=DA_h$ has degree below $N$.
+\end{lemma}
+\begin{proof}
+Multiply the vector identity by $IT^{n-M}/6$ for $n\ge M$.
+By the definition of $A_h$, $[x^n]EP=0$ throughout this range. Since $E(0)=1$,
+each coefficient of $P$ from $M$ onwards is a linear combination of
+the preceding $s$ coefficients. The specified $s$ zeros propagate by
+induction. When $s=0$ the vector identity already suffices.
+\end{proof}
+
+\section{The two larger strips}
+Write $D_h=B_h^3 E_h$, with $B_5$ the expression cubed in Theorem~1
+and $E_5=1$. A list $\langle c_0,\ldots,c_t\rangle$
+stands for $\sum_{i=0}^t c_ix^i$. Set
+\[
+\begin{aligned}
+ B_6&=(1-8x^2)\langle1,-30,291,-1278,2901,-3519,2152,-516\rangle,\\
+ E_6&=(1-x)(1-2x),\qquad E_7=(1-2x)(1-8x+20x^2-16x^3+2x^4).
+\end{aligned}
+\]
+Define $B_7=U(x)U(-x)L(x)$, where
+\[
+\begin{aligned}
+ U&=\langle1,-5,-9,16,9,-11,-2,2\rangle,\\
+ L&=\langle1,-55,1109,-11330,67206,-247404,582440,-881876,\\
+   &\hspace{37mm}846764,-499200,172400,-33152,3264,-128\rangle .
+\end{aligned}
+\]
+
+The $B_h$ are Hardin's empirical recurrence polynomials in
+\href{https://oeis.org/A233158/internal}{A233158},
+\href{https://oeis.org/A233159/internal}{A233159} and
+\href{https://oeis.org/A233160/internal}{A233160} (Formula, revision 6).
+Those entries count labelled arrays in which neighbours never sum to two.
+Replacing $t$ by $2-t$ in even columns acts on exactly one endpoint
+of every bond, so a sum of two becomes an equality and conversely
+\cite[\S2, p.~2]{boundary}. Ma and Zhang proved these recurrences
+using patterns \cite[Corollary~6, Table~1 and (13), pp.~6--7]{boundary}
+and also by direct transfer \cite[Appendix A, pp.~4--5]{sum}.
+The same $B_h$ appear as $g_h$ in the zero-defect matrix identities
+\cite[\S2.2, (9)--(11), pp.~5--6]{zero}.
+Squaring $B_h$ gives the recurrence polynomials for Hardin's one-defect counts in
+\href{https://oeis.org/A229590/internal}{A229590},
+\href{https://oeis.org/A229591/internal}{A229591} and
+\href{https://oeis.org/A229592/internal}{A229592} (Formula),
+as one checks by expansion. Ma and Zhang prove those recurrences
+in \cite[\S4, p.~3]{one}.
+
+\begin{corollary}\label{large}
+For $h=5,6,7$, let $A_h$ generate the row-major normalized
+three-colourings of $h\times n$ strips by width $n\ge1$ with exactly
+two equal-colour horizontal or antidiagonal bonds in total. Let $V_n$ count
+continuations by $n-1$ columns from each column pattern and remaining
+budget $0,1,2$. With $D_h=B_h^3E_h$ as factored above, the reduced
+denominators of $A_6,A_7$ are $D_6,D_7$.
+They give Hardin's recurrences \cite{six,seven} of least orders 29 and
+86, starting at 40 and 95 respectively. For $h=5,6,7$ the least common
+denominator of the coordinates of $\sum_{n\ge1}V_n x^n$ is
+$Q_h=D_hE_h$. The corresponding vector recurrences have least orders
+21, 31 and 91 and sharp starting widths 28, 42 and 100, respectively.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~1 and Corollary~\ref{large}]
+The following finite calculations use the transfer above. They are
+given in full in \texttt{verify.py}. In each row $M=N+\deg E_h$.
+The final column is the last nonzero coefficient of $P=D_h A_h$.
+\[
+\begin{array}{crrrrrr}
+\toprule
+ h & \dim T &\deg D_h&N&\deg Q_h&M&[x^{N-1}]P\\
+\midrule
+ 5&123&21&28&21&28&166883328\\
+ 6&366&29&40&31&42&30123826397948215296\\
+ 7&1095&86&95&91&100&45365712469113176064\\
+\bottomrule
+\end{array}
+\]
+For each pattern $p$ and each of the $3^h$ words $w$, add one to the
+transition from $(d,p)$ to $(d-b(p,w),\pi(w))$ for $b(p,w)\le d\le2$.
+Starting from $V_1=F$, apply this matrix $M-1$ times. Compute
+$\sum_i ([x^i]Q_h)V_{M-i}$ coordinatewise. The numbers of nonzero
+coordinates are $0,0,0$. Convolve the values $IV_n/6$ with $D_h$ through
+index $M-1$, taking index zero to have value zero. Starting at $N$ the
+resulting lists are empty, $(0,0)$ and $(0,0,0,0,0)$ respectively.
+Lemma~\ref{prop} gives the claimed vanishing for every later width.
+The last column proves sharpness.
+
+For minimality, order the states by increasing $d$, then lexicographically
+by pattern, and number them from one. Put $z_n=\sum_j j(V_n)_j$.
+The vector identity propagates by powers of $T$, so
+$S=Q_h\sum_{n\ge1}z_n x^n$ has degree below $M$.
+Compute $S$ by the same convolution through $M-1$. For each height,
+the Euclidean algorithm modulo the prime 1009 gives
+\[
+ \gcd(P,D_h)=\gcd(S,Q_h)=1
+ \quad\text{in }\mathbb F_{1009}[x].
+\]
+Both denominator leading coefficients survive reduction. By Gauss's
+lemma a common factor of positive degree over $\mathbb Q$ would give a
+common integral factor retaining its degree modulo 1009, a contradiction.
+
+Any eventual recurrence makes the product of its polynomial with the
+generating series a polynomial. Its polynomial must therefore be divisible
+by the reduced denominator. This proves minimality for the counts. Any
+common vector recurrence also holds for $z_n$, so its polynomial must
+be divisible by $Q_h$, which already works for the vector. Thus summing
+with the initial weights in \eqref{total} cancels precisely $E_h$.
+
+The vector recurrence also starts sharply at $M$. Indeed, applying
+$I/6$ to $Q_h\sum_{n\ge1}V_n x^n$ gives $E_hP$, of degree
+$\deg E_h+N-1=M-1$. Thus the vector residual at $M-1$ is nonzero.
+\end{proof}
+
+\section{Verification and source coverage}
+The Lean declaration \texttt{HardinA229698Strip.result} in
+\href{https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/StripDefectsWide/A229698/HardinA229698Strip.lean}{\texttt{HardinA229698Strip.lean}}
+proves the five-row recurrence for
+the normalized count at every width $28+m$, $m\in\mathbb N$.
+The same namespace's \texttt{finite\_certificate} establishes transition
+and initial counts and a terminal-vector identity at powers 6 through 27.
+This formal certificate uses the degree-seven zero-defect identity
+also given in \cite[(11), p.~6]{zero} and \cite[(13), p.~7]{boundary}.
+It uses the 82-state one-defect transfer and degree-fourteen identity
+from the \href{https://github.com/the-omega-institute/trureturing/blob/15bec4ed92670518f3abf5f7e6d0b56bedb76cf8/D5/S3/StatisticalMechanics/Potts/StripDefectsWide/A229590/HardinA229590Strip.lean}{five-row formalization}
+linked in \cite[\S\S2, 4 and 6, pp.~1--4]{one}.
+The calculation in Section~3 enumerates all transitions directly.
+The sharp orders and starting widths, the vector denominators and the
+two larger recurrences follow from the written proof and finite
+calculations above. The checker also reproduces all 210 counts in
+Hardin's \href{https://oeis.org/A229698/b229698.txt}{five-row table}.
+
+Expanding $D_5,D_6,D_7$ and changing the signs of the nonconstant
+coefficients gives the lag lists in \cite{five,six,seven}. For example,
+$D_5$ starts with $1-48x+960x^2$ and ends with $512x^{21}$, giving
+first lags $48,-960$ and last lag $-512$. The three starting widths
+match the strict bounds $n>27$, $n>39$ and $n>94$ in the respective
+formulas. For height seven the full list appears in the text file
+linked from the entry. For each scalar series $A_h$, \texttt{expected.txt}
+lists all coefficients of its reduced numerator $P$ and denominator
+$D_h$ in ascending degree.
+
+This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\begin{thebibliography}{10}
+\bibitem{family} R. H. Hardin, \href{https://oeis.org/A229694/internal}{OEIS A229694},
+revision 9, 28 April 2021, Formula, empirical row recurrences.
+\bibitem{small} H. Ma and W. Zhang, \emph{Proof of Hardin's recurrence
+for two-defect strips}, 27 November 2026.
+\href{https://doi.org/10.5281/zenodo.24577686}{doi:10.5281/zenodo.24577686}.
+\bibitem{cols} H. Ma and W. Zhang, \emph{Hardin's recurrences for
+three-colour strips with two defects}, 5 December 2026.
+\href{https://doi.org/10.5281/zenodo.24873302}{doi:10.5281/zenodo.24873302}.
+\bibitem{five} R. H. Hardin, \href{https://oeis.org/A229698/internal}{OEIS A229698},
+revision 8, 28 April 2021, Formula. First entered in \href{https://oeis.org/history?seq=A229698}{revision 2}, 27 September 2013.
+\bibitem{six} R. H. Hardin, \href{https://oeis.org/A229699/internal}{OEIS A229699},
+revision 10, 28 April 2021, Formula.
+\bibitem{seven} R. H. Hardin, \href{https://oeis.org/A229700/internal}{OEIS A229700},
+revision 9, 28 April 2021, Formula and
+\href{https://oeis.org/A229700/a229700.txt}{linked order-86 recurrence}.
+\bibitem{zero} H. Ma and W. Zhang, \emph{Hardin and Barker's strip-coloring formulas: an extension of Britnell and Wildon's enumeration}, version 2, 23 November 2026.
+\href{https://doi.org/10.5281/zenodo.24484265}{doi:10.5281/zenodo.24484265}.
+\bibitem{one} H. Ma and W. Zhang, \emph{Hardin's recurrences for three-colourings with one defect}, version 2, 5 December 2026.
+\href{https://doi.org/10.5281/zenodo.24876583}{doi:10.5281/zenodo.24876583}.
+\bibitem{boundary} H. Ma and W. Zhang, \emph{Boundary formulas for Hardin's array recurrences and Barker's generating functions via Biggs--Meredith enumeration}, version 3, 22 November 2026.
+\href{https://doi.org/10.5281/zenodo.24445694}{doi:10.5281/zenodo.24445694}.
+\bibitem{sum} H. Ma and W. Zhang, \emph{Proofs of Hardin's sum-exclusion array recurrences and Barker's generating functions}, version 2, 30 November 2026.
+\href{https://doi.org/10.5281/zenodo.24684345}{doi:10.5281/zenodo.24684345}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 74706,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "20ea5f24f12755bd03359655dd050968bc98380df21f23e52a33482fe3f94c91",
+      "sha256": "20ea5f24f12755bd03359655dd050968bc98380df21f23e52a33482fe3f94c91"
+    },
+    "source": {
+      "bytes": 26830,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "b1e7b32b5d14b6ad88af8ef8c66d09b10f8874ecab1aedfea5d74233bf46bdc9",
+      "sha256": "b1e7b32b5d14b6ad88af8ef8c66d09b10f8874ecab1aedfea5d74233bf46bdc9"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "A finite transfer identity gives a written proof of Hardin's empirical recurrence in OEIS A229698 (revision 8, 28 April 2021, Formula) for every width n ≥ 28. This recurrence for three-colourings of five-row strips with two defects is already proved in Lean. We show that its order 21 is minimal and its starting width 28 is sharp. For rows six and seven of A229694 (A229699 and A229700), the minimal orders are 29 and 86, with sharp starting widths 40 and 95. The vectors of continuation counts satisfy recurrences of least orders 31 and 91 starting at widths 42 and 100, respectively. We identify the factors that cancel on passing to the totals.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 4,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "b49553d10fa7d124749c36dfcd24c77dbe305e47",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/StripDefectsWide/A229698/HardinA229698Strip.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 74706,
+      "sha256": "20ea5f24f12755bd03359655dd050968bc98380df21f23e52a33482fe3f94c91",
+      "url": "/api/v1/collected-papers/hardin229698/files/pdf?version=4"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-31T23:04:34.331175716Z",
+    "record": "hardin229698",
+    "repository_name": "10.5281-zenodo.25852657-sharp-orders-for-hardin-s-two-defect-recurrences-on-five-six-and-seven-row",
+    "source": {
+      "bytes": 26830,
+      "sha256": "b1e7b32b5d14b6ad88af8ef8c66d09b10f8874ecab1aedfea5d74233bf46bdc9",
+      "url": "/api/v1/collected-papers/hardin229698/files/source?version=4"
+    },
+    "title": "Sharp orders for Hardin's two-defect recurrences on five-, six- and seven-row strips with horizontal and antidiagonal bonds",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-31T23:04:34.331175716Z",
+        "revision": "4",
+        "version": 4,
+        "version_label": null
+      }
+    ],
+    "work": "hardin229698"
+  }
+}
