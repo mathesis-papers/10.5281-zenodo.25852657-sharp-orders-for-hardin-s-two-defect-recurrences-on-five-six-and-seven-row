@@ -5,13 +5,15 @@
 A finite transfer identity gives a written proof of Hardin's empirical recurrence in OEIS A229698 (revision 8, 28 April 2021, Formula) for every width n ≥ 28. This recurrence for three-colourings of five-row strips with two defects is already proved in Lean. We show that its order 21 is minimal and its starting width 28 is sharp. For rows six and seven of A229694 (A229699 and A229700), the minimal orders are 29 and 86, with sharp starting widths 40 and 95. The vectors of continuation counts satisfy recurrences of least orders 31 and 91 starting at widths 42 and 100, respectively. We identify the factors that cancel on passing to the totals.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25852658](https://doi.org/10.5281/zenodo.25852658)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25852657](https://doi.org/10.5281/zenodo.25852657)
 - License: CC-BY-4.0
 - Version: 4
 - Mathesis record: [hardin229698](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229698?version=4)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Sharp orders for Hardin's two-defect recurrences on five-, six- and seven-row strips with horizontal and antidiagonal bonds. Mathesis, version 4. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin229698?version=4
+Haobo Ma, Wenlin Zhang (2026). Sharp orders for Hardin's two-defect recurrences on five-, six- and seven-row strips with horizontal and antidiagonal bonds. Mathesis, version 4. https://doi.org/10.5281/zenodo.25852658
 
 ## Statement progress
 
